@@ -5,7 +5,11 @@ from sqlalchemy.orm import Session
 from database import SessionLocal, engine, Base
 from models import Task
 
-Base.metadata.create_all(bind=engine)
+try:
+    Base.metadata.create_all(bind=engine)
+    print("Database connected successfully")
+except Exception as e:
+    print("Database connection skipped:", e)
 
 app = FastAPI()
 
